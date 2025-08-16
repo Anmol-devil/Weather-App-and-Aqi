@@ -1,0 +1,573 @@
+
+/* ================================
+   Root Variables & Base Reset
+================================ */
+:root {
+  --bg: #0f1724;
+  --card: #081226;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #7cb6ff;
+  --danger: #ff4d6d;
+  --glass: rgba(255, 255, 255, 0.03);
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --transition: 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+  color: #e6eef8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.app {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ================================
+   Header
+================================ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  transition: color var(--transition);
+}
+
+.brand:hover {
+  color: var(--accent-hover);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  color: inherit;
+  outline: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.search:focus {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--accent), #3b82f6);
+  color: #021027;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.btn.ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+/* ================================
+   Main Content
+================================ */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+}
+
+/* ================================
+   Status
+================================ */
+.status {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.02);
+  color: var(--muted);
+}
+
+.status.error {
+  background: rgba(255,20,70,0.04);
+  color: var(--danger);
+}
+
+/* ================================
+   Location & Current Weather
+================================ */
+.location {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.current-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.03);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.current-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.current-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.big-temp {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.desc {
+  color: var(--muted);
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.current-icon {
+  font-size: 48px;
+}
+
+/* ================================
+   Forecast (Daily)
+================================ */
+.section-title {
+  margin: 6px 0 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.forecast-list {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  overflow-x: auto;
+}
+
+.day-card {
+  min-width: 140px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.day-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.day-top {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.day-week {
+  font-weight: 700;
+}
+
+.day-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.day-icon {
+  font-size: 28px;
+}
+
+.day-desc {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.day-temps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.temp-max {
+  font-weight: 700;
+}
+
+.temp-min {
+  color: var(--muted);
+}
+
+/* ================================
+   Hourly Forecast
+================================ */
+.hourly-list {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  overflow-x: auto;
+  align-items: stretch;
+}
+
+.hour-card {
+  min-width: 110px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.hour-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.hour-top {
+  font-weight: 700;
+}
+
+.hour-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.hour-temp {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.hour-wind {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hour-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ================================
+   Footer
+================================ */
+.footer {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+
+.footer:hover {
+  color: var(--accent-hover);
+}
+
+/* ================================
+   Responsive Adjustments
+================================ */
+@media (max-width: 700px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .current-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .forecast-list {
+    gap: 8px;
+  }
+
+  .hour-card {
+    min-width: 92px;
+    padding: 8px;
+  }
+}
+
+
+
+/* ================================
+   Root Variables (Default: Dark)
+================================ */
+:root {
+  /* colors */
+  --bg: #0f1724;
+  --card: #081226;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #7cb6ff;
+  --danger: #ff4d6d;
+  --glass: rgba(255, 255, 255, 0.03);
+
+  /* glowing */
+  --glow: 0 0 12px rgba(96, 165, 250, 0.6);
+
+  /* layout */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* transitions */
+  --transition: 0.25s ease;
+}
+
+/* ================================
+   Light Theme Override
+   (add: <body data-theme="light"> )
+================================ */
+[data-theme="light"] {
+  --bg: #f5f8fc;
+  --card: #ffffff;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --danger: #e11d48;
+  --glass: rgba(0, 0, 0, 0.03);
+
+  --glow: 0 0 12px rgba(37, 99, 235, 0.4);
+}
+
+/* ================================
+   Base & Layout
+================================ */
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: #e6eef8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition: background var(--transition), color var(--transition);
+}
+
+[data-theme="light"] body {
+  color: #0f172a;
+}
+
+.app {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: color var(--transition), background var(--transition);
+}
+
+/* ================================
+   Header
+================================ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  transition: color var(--transition), text-shadow var(--transition);
+}
+
+.brand:hover {
+  color: var(--accent-hover);
+  text-shadow: var(--glow);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  color: inherit;
+  outline: none;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.search:focus {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--accent), #3b82f6);
+  color: #021027;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  transition: border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.btn.ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  box-shadow: var(--glow);
+}
+
+/* ================================
+   Cards (Current / Day / Hour)
+================================ */
+.current-card,
+.day-card,
+.hour-card {
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.current-card:hover,
+.day-card:hover,
+.hour-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+/* ================================
+   Footer
+================================ */
+.footer {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--muted);
+  transition: color var(--transition), text-shadow var(--transition);
+}
+
+.footer:hover {
+  color: var(--accent-hover);
+  text-shadow: var(--glow);
+}
+
+
+
+
+
