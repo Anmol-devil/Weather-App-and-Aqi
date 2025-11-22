@@ -1,5 +1,6 @@
 import React from "react";
-import { weatherCodeToDescription, weatherCodeToIcon } from "../services/weather";
+import { weatherCodeToDescription } from "../services/weather";
+import WeatherIcon from "./WeatherIcon";
 
 type Props = {
   current: {
@@ -12,7 +13,6 @@ type Props = {
 export default function CurrentWeather({ current }: Props) {
   if (!current) return null;
   const desc = weatherCodeToDescription(current.weathercode);
-  const icon = weatherCodeToIcon(current.weathercode);
 
   return (
     <div className="current-card">
@@ -22,7 +22,7 @@ export default function CurrentWeather({ current }: Props) {
         <div className="meta">Wind: {Math.round(current.windspeed)} km/h</div>
       </div>
       <div className="current-icon" aria-hidden>
-        <div className="icon">{icon}</div>
+        <WeatherIcon code={current.weathercode} size={64} />
       </div>
     </div>
   );

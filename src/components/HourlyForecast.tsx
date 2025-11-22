@@ -1,5 +1,6 @@
 import React from "react";
-import { weatherCodeToIcon, weatherCodeToDescription } from "../services/weather";
+import { weatherCodeToDescription } from "../services/weather";
+import WeatherIcon from "./WeatherIcon";
 
 type Hour = {
   time: string; // ISO time string
@@ -16,13 +17,12 @@ export default function HourlyForecast({ hours }: { hours: Hour[] }) {
       {hours.map((h) => {
         const date = new Date(h.time);
         const hourLabel = date.toLocaleTimeString(undefined, { hour: "numeric" });
-        const icon = weatherCodeToIcon(h.weathercode);
         const desc = weatherCodeToDescription(h.weathercode);
         return (
           <article key={h.time} className="hour-card" role="listitem" aria-label={`${h.time} ${desc}`}>
             <div className="hour-top">{hourLabel}</div>
             <div className="hour-icon" aria-hidden>
-              {icon}
+              <WeatherIcon code={h.weathercode} size={28} />
             </div>
             <div className="hour-temp">{Math.round(h.temperature)}°</div>
             <div className="hour-wind">{Math.round(h.windspeed)} km/h</div>
@@ -33,3 +33,4 @@ export default function HourlyForecast({ hours }: { hours: Hour[] }) {
     </div>
   );
 }
+
